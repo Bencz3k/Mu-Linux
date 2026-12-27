@@ -4,6 +4,34 @@
 
 Novidades de cada versão do Mu Linux 97K, da mais nova para a mais antiga, com os passos para atualizar a partir da anterior. O guia de instalação está no [README](README.pt-BR.md).
 
+## Novidades da 0.97.58
+
+- **Monstros adicionados sem o limite de 255:** a classe de um monstro agora viaja em 16 bits de ponta a ponta, então um servidor pode adicionar monstros com classe acima de 255. Muda o protocolo (ver *Compatibilidade*).
+- **Guild:** o pacote com as informações da guild não cabia no buffer do DataServer. Corrigido.
+- **Cliente:**
+  - não trava mais se a conexão fechar enquanto carrega o catálogo;
+  - a captura de tela não escreve mais fora do buffer com larguras de janela que não são múltiplas de 4.
+- **macOS (Intel), experimental:** o cliente compila e passa nos testes no macOS com SDL3 e OpenGL, e o CI verifica a cada mudança. Ainda não se publica um executável nem foi testada uma sessão de jogo completa. Contribuição de [sonic182](https://github.com/sonic182), junto com as duas correções do cliente acima.
+- **Patches do launcher:** um `.toml` solto dentro de um patch não interrompe mais a publicação; fica de fora com um aviso e o painel o marca antes de publicar.
+- **Site:**
+  - o editor de inventário conserva o brilho e a opção de set do item ao salvar;
+  - `mysql2`, `sanitize-html` e `domutils` atualizados por avisos de segurança.
+- **Servidor no Windows:** `server/MuServer/1-STARTUP.bat` inicia os quatro processos em ordem e `2-SHUTDOWN.bat` os encerra começando pelo GameServer.
+- **`compile.sh`:** o launcher pode baixar o cliente base do Release de um fork: pergunta o repositório, a tag e a chave pública. Sem isso continua usando os Releases do Mu-Linux.
+- **Documentação:** o README ficou curto e as novidades de cada versão passaram para este histórico.
+
+**Compatibilidade:** o protocolo passa da versão 16 para a 19. Cliente e servidor são atualizados juntos: um cliente 0.97.57 não entra em um servidor 0.97.58, nem o contrário.
+
+### Como atualizar a partir da 0.97.57
+
+1. **Imagens:** `pull`, ou as imagens com tag `0.97.58`, e `docker compose up -d`. Servidor e site vão juntos.
+2. **Volumes:** esta versão não traz arquivos novos de `Data/`. Não há nada para copiar.
+3. **Cliente:** distribua o cliente 0.97.58 pelo launcher ou manualmente antes de abrir o servidor, porque o anterior não entra mais. Com MU-Guard, registre antes o executável novo e refaça `Data/Guard/Files.txt`.
+
+**Pterodactyl:** selecione `0.97.58` em `MU_RELEASE_TAG` e reinstale.
+
+Se você vem de uma versão anterior, siga também os passos da 0.97.57.
+
 ## Novidades da 0.97.57
 
 - **Evento Minotaur Exile:** Exile vira um labirinto por 30 minutos, às 10:00 e às 22:00 (hora do server). Entra-se falando com Dédalo em Lorencia e é preciso chegar até Teseu, no fim do mapa. Enquanto dura, `/move` e o teleport do mago não funcionam em Exile.

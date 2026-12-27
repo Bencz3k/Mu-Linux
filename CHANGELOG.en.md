@@ -4,6 +4,34 @@
 
 What's new in each Mu Linux 97K version, newest first, with the steps to upgrade from the previous one. The install guide is in the [README](README.en.md).
 
+## What's new in 0.97.58
+
+- **Added monsters past the 255 cap:** a monster's class now travels in 16 bits end to end, so a server can add monsters with a class above 255. This changes the protocol (see *Compatibility*).
+- **Guild:** the guild information packet did not fit its DataServer buffer. Fixed.
+- **Client:**
+  - it no longer hangs if the connection closes while the catalog is loading;
+  - the screenshot no longer writes past its buffer with window widths that are not a multiple of 4.
+- **macOS (Intel), experimental:** the client builds and passes its tests on macOS with SDL3 and OpenGL, and CI checks it on every change. No executable is published yet and a full game session has not been tested. Contributed by [sonic182](https://github.com/sonic182), along with the two client fixes above.
+- **Launcher patches:** a loose `.toml` inside a patch no longer aborts publishing; it is left out with a warning and the panel flags it beforehand.
+- **Website:**
+  - the inventory editor keeps the item's glow and set option when saving;
+  - `mysql2`, `sanitize-html` and `domutils` updated for security advisories.
+- **Server on Windows:** `server/MuServer/1-STARTUP.bat` starts the four processes in order and `2-SHUTDOWN.bat` stops them, GameServer first.
+- **`compile.sh`:** the launcher can download the base client from a fork's Release: it asks for its repository, tag and public key. Without them it keeps using Mu-Linux's Releases.
+- **Documentation:** the README is now short and each version's notes moved to this changelog.
+
+**Compatibility:** the protocol goes from version 16 to 19. Client and server are upgraded together: a 0.97.57 client cannot enter a 0.97.58 server, nor the other way round.
+
+### Upgrading from 0.97.57
+
+1. **Images:** `pull`, or the images tagged `0.97.58`, and `docker compose up -d`. Server and website go together.
+2. **Volumes:** this version brings no new `Data/` files. There is nothing to copy.
+3. **Client:** hand out the 0.97.58 client through the launcher or by hand before opening the server, because the previous one can no longer enter. With MU-Guard, register the new executable first and rebuild `Data/Guard/Files.txt`.
+
+**Pterodactyl:** select `0.97.58` in `MU_RELEASE_TAG` and reinstall.
+
+If you come from an older version, follow the 0.97.57 steps as well.
+
 ## What's new in 0.97.57
 
 - **Minotaur Exile event:** Exile becomes a labyrinth for 30 minutes, at 10:00 and 22:00 (server time). Players enter by talking to Daedalus in Lorencia and must reach Theseus at the far end of the map. While it runs, `/move` and the wizard's teleport don't work in Exile.
