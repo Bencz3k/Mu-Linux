@@ -6,7 +6,14 @@
 #include <cstddef>
 #include <mutex>
 #include <thread>
-#if defined(__SSE__) && !defined(__EMSCRIPTEN__)
+// MXCSR existe en x86/x64.  MSVC no define __SSE__, así que se mira también
+// la arquitectura; ARM y wasm no lo tienen.
+#if (defined(__SSE__) || defined(_M_X64) || defined(_M_IX86)) && !defined(__EMSCRIPTEN__)
+#define MU_HAS_MXCSR 1
+#else
+#define MU_HAS_MXCSR 0
+#endif
+#if MU_HAS_MXCSR
 #include <xmmintrin.h>
 #endif
 #ifdef __APPLE__
@@ -42,7 +49,7 @@ public:
             std::lock_guard<std::mutex> lock(mutex_);
             size_ = size; context_ = context; work_ = work;
             std::fegetenv(&environment_);
-#if defined(__SSE__) && !defined(__EMSCRIPTEN__)
+#if MU_HAS_MXCSR
             mxcsr_ = _mm_getcsr();
 #endif
             pending_ = count_; ++generation_;
@@ -73,7 +80,7 @@ private:
             lock.unlock();
             // Los hilos nuevos no heredan necesariamente el modo FP del juego.
             std::fesetenv(&environment);
-#if defined(__SSE__) && !defined(__EMSCRIPTEN__)
+#if MU_HAS_MXCSR
             _mm_setcsr(mxcsr);
 #else
             (void)mxcsr;  // wasm y ARM: sin MXCSR; el entorno FP ya se copió.

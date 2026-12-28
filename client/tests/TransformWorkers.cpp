@@ -89,7 +89,7 @@ int main(int argc, char** argv) {
     }
     TransformMath::Batch batch{meshes.data(),meshes.size(),bones.data(),1.2f,0.7f,
         {19,-21,33},{0.3f,-1.5f,2},{0.8f,0.4f,0.2f},false,true,true};
-#if defined(__SSE__) && !defined(__EMSCRIPTEN__)
+#if MU_HAS_MXCSR
     const unsigned savedMxcsr=_mm_getcsr();
 #endif
     const int savedRound=std::fegetround();
@@ -97,7 +97,7 @@ int main(int argc, char** argv) {
     for(int rounding : {FE_TONEAREST,FE_DOWNWARD,FE_UPWARD,FE_TOWARDZERO}) {
         CHECK(std::fesetround(rounding)==0);
         for(bool denormals : {false,true}) {
-#if defined(__SSE__) && !defined(__EMSCRIPTEN__)
+#if MU_HAS_MXCSR
             _mm_setcsr((_mm_getcsr()&~0x8040u)|(denormals?0x8040u:0u));
 #else
             if(denormals) continue;
@@ -114,7 +114,7 @@ int main(int argc, char** argv) {
         }
     }
     std::fesetround(savedRound);
-#if defined(__SSE__) && !defined(__EMSCRIPTEN__)
+#if MU_HAS_MXCSR
     _mm_setcsr(savedMxcsr);
 #endif
     // Miles de barreras, incluido tamaÃ±o cero e intervalos no divisibles.
