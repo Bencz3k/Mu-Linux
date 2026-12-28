@@ -1037,7 +1037,7 @@ void __cdecl Player_ProcessInput(void)
     // se fuerza acá porque se observó corrompido (-44) por un buffer adyacente.
     // Revisar al portar Attack.
     DAT_07e11dc0 = 0;
-    if ((MouseUpdateTimeMax <= MouseUpdateTime) && DAT_07e11dc0 == '\0') {
+    if ((walkerIdle || MouseUpdateTimeMax <= MouseUpdateTime) && DAT_07e11dc0 == '\0') {
 
         // Un click = un GroundClick.
         //
