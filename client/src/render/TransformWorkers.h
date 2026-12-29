@@ -6,7 +6,12 @@
 #include <cstddef>
 #include <mutex>
 #include <thread>
+#if defined(__SSE__) && !defined(__EMSCRIPTEN__)
 #include <xmmintrin.h>
+#endif
+#ifdef __APPLE__
+#include <pthread.h>
+#endif
 
 namespace TransformWorkers {
 // DESVIACION: equipo acotado y persistente para matemáticas puras. El llamador
@@ -37,7 +42,7 @@ public:
             std::lock_guard<std::mutex> lock(mutex_);
             size_ = size; context_ = context; work_ = work;
             std::fegetenv(&environment_);
-#ifndef __EMSCRIPTEN__
+#if defined(__SSE__) && !defined(__EMSCRIPTEN__)
             mxcsr_ = _mm_getcsr();
 #endif
             pending_ = count_; ++generation_;
@@ -49,6 +54,11 @@ public:
     }
 private:
     void Worker(unsigned id) {
+#ifdef __APPLE__
+        // P-cores junto al hilo principal, sin latencia de despertar en E-cores.
+        pthread_set_qos_class_self_np(QOS_CLASS_USER_INTERACTIVE, 0);
+        pthread_setname_np("mu97k-xform");
+#endif
         std::size_t seen = 0;
         std::unique_lock<std::mutex> lock(mutex_);
         for (;;) {
@@ -56,20 +66,26 @@ private:
             if (stop_) return;
             seen = generation_;
             const auto size = size_; const auto context = context_; const auto work = work_;
-            const auto environment = environment_; const auto mxcsr = mxcsr_;
+            const auto environment = environment_;
+            const auto mxcsr = mxcsr_;
             const auto begin = size * (id + 1) / (count_ + 1);
             const auto end = size * (id + 2) / (count_ + 1);
             lock.unlock();
             // Los hilos nuevos no heredan necesariamente el modo FP del juego.
             std::fesetenv(&environment);
-#ifndef __EMSCRIPTEN__
+#if defined(__SSE__) && !defined(__EMSCRIPTEN__)
             _mm_setcsr(mxcsr);
 #else
-            (void)mxcsr;  // wasm no tiene MXCSR: el modo FP es fijo.
+            (void)mxcsr;  // wasm y ARM: sin MXCSR; el entorno FP ya se copió.
 #endif
             work(context, begin, end);
             lock.lock();
-            if (--pending_ == 0) done_.notify_one();
+            const bool last = --pending_ == 0;
+            if (last) {
+                lock.unlock();
+                done_.notify_one();
+                lock.lock();
+            }
         }
     }
     std::array<std::thread, 3> threads_;
