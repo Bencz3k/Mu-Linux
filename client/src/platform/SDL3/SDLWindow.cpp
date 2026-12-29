@@ -134,6 +134,11 @@ public:
             if (!SetGLAttributes(settings.samples)) { SDL_QuitSubSystem(SDL_INIT_VIDEO); return false; }
         }
 #endif
+#ifndef __EMSCRIPTEN__
+        // SDL3 usa 32 px por defecto (pensado para touch), lo que convierte dos
+        // clicks rápidos en puntos cercanos del suelo en doble click. 4 px iguala Win32.
+        SDL_SetHintWithPriority(SDL_HINT_MOUSE_DOUBLE_CLICK_RADIUS, "4", SDL_HINT_DEFAULT);
+#endif
         SDL_Log("Backend de video: %s", SDL_GetCurrentVideoDriver());
         window = SDL_CreateWindow("Mu Online", settings.width, settings.height,
             (settings.openGL ? SDL_WINDOW_OPENGL : 0) | SDL_WINDOW_HIDDEN);
