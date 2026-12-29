@@ -1009,7 +1009,12 @@ void __cdecl Player_ProcessInput(void)
     // a sí misma.
     if (gAutoWalk.IsActive()) {
         const bool padMove = s_pad.moveX * s_pad.moveX + s_pad.moveY * s_pad.moveY >= 0.09f;
-        if ((MouseLButtonPush == 1 && !MouseOnWindow) || MouseRButtonPush || padMove ||
+        // El click al piso que la arrancó (o el botón mantenido sobre el piso)
+        // no la cancela; un click sobre un personaje, NPC, item u objeto sí.
+        const bool worldClick = MouseLButtonPush == 1 && !MouseOnWindow;
+        const bool groundHold = worldClick && gAutoWalk.FromClick() && SelectedCharacter == -1 &&
+            SelectedNpc == -1 && SelectedItem == -1 && SelectedOperate == -1;
+        if ((worldClick && !groundHold) || MouseRButtonPush || padMove ||
             s_pad.attack || s_pad.skill)
             gAutoWalk.Cancel();
         else
@@ -1784,10 +1789,17 @@ void __cdecl Player_ProcessInput(void)
                                                             TargetX, TargetY,
                                                             FieldAddress(ent, &AsCharacter(ent)->PathCurrent), 0.0f);
                             if ((char)ok != '\0') {
+                                gAutoWalk.Cancel();
                                 AsCharacter(ent)->MovementType = 0;
                                 Combat_SendMovePathPacket(AsCharacter(ent), AsObject(ent));
                                 goto end_tick_inc;
                             }
+                            // DESVIACION: Path_FindRoute corta en 15 casillas y 500
+                            // nodos.  Con la cámara alejada el click cae más lejos
+                            // que eso y el héroe no se movía; la caminata automática
+                            // arma la ruta completa y la recorre por tramos.
+                            if (gAutoWalk.StartFromClick((int)TargetX, (int)TargetY))
+                                goto end_tick_inc;
                         }
                         MouseUpdateTime = 0;
                     }

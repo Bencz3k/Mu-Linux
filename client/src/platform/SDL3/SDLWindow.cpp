@@ -240,8 +240,11 @@ public:
         return true;
 #else
         if (!window) return true;
+#ifdef __APPLE__
         // Ventana: cabe en el área útil (menú + dock), no hace falta un modo
         // exclusivo 1280x1024. Pantalla completa: sí, un modo del monitor.
+        // Sólo macOS: en Windows y Linux la lista sigue saliendo de los modos
+        // del monitor (con este filtro un 3440x1440 en ventana quedaba afuera).
         if ((SDL_GetWindowFlags(window) & SDL_WINDOW_FULLSCREEN) == 0) {
             SDL_Rect bounds{};
             if (!SDL_GetDisplayUsableBounds(SDL_GetDisplayForWindow(window), &bounds))
@@ -255,6 +258,7 @@ public:
             return int(width) + left + right <= bounds.w
                 && int(height) + top + bottom <= bounds.h;
         }
+#endif
         return DisplayModes::HasMode(SDL_GetDisplayForWindow(window), width, height);
 #endif
     }
