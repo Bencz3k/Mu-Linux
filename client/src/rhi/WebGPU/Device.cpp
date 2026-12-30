@@ -204,9 +204,17 @@ bool RequestAdapter(Api api) {
     WGPUAdapterInfo info = WGPU_ADAPTER_INFO_INIT;
     if (wgpuAdapterGetInfo(g.adapter, &info) == WGPUStatus_Success) {
         g.description = std::string(ApiName(info.backendType)) + " | " + Text(info.device);
+#ifndef __EMSCRIPTEN__
+        // lavapipe, SwiftShader o WARP dibujan con el procesador, mucho más lento que la placa con OpenGL.
+        if (info.adapterType == WGPUAdapterType_CPU) {
+            Log("WebGPU: descartado, es un driver por software: %s", g.description);
+            wgpuAdapterRelease(g.adapter);
+            g.adapter = nullptr;
+        }
+#endif
         wgpuAdapterInfoFreeMembers(info);
     }
-    return true;
+    return g.adapter != nullptr;
 }
 
 bool RequestDevice(bool validation) {
