@@ -151,19 +151,22 @@ static void GuildMark_CompletePending(int guildKey)
     if (row < 0) return;
     GuildMark_ForgetAsked(guildKey);
     BYTE* base = (BYTE*)(uintptr_t)CharactersClient;
+    bool completed = false;
     for (int i = 0; i < s_GuildPendingCount;) {
         if (s_GuildPendingKey[i] != guildKey) { ++i; continue; }
         const int entitySlot = FindCharacterIndex(s_GuildPendingEntity[i]);
         if (base && entitySlot >= 0 && entitySlot < 400) {
             BYTE* entity = base + entitySlot * CHARACTER_STRIDE;
             AsCharacter(entity)->GuildMarkIndex = (short)row;
-            GuildWar_UpdateEntityRelation(reinterpret_cast<uintptr_t>(entity), 0, 0, 0);
+            completed = true;
         }
         --s_GuildPendingCount;
         s_GuildPendingEntity[i] = s_GuildPendingEntity[s_GuildPendingCount];
         s_GuildPendingKey[i] = s_GuildPendingKey[s_GuildPendingCount];
     }
-    if (s_GuildPendingCount) GuildWar_RefreshEntityRelations();
+    // Al final y para todos: si el que se completó es el héroe, cambia la
+    // relación de los que ya estaban.
+    if (completed) GuildWar_RefreshEntityRelations();
 }
 
 // ── Guerra de guild (IDA: FUN_00435390 / E0 / 4F0 / AA0) ────────────────────
