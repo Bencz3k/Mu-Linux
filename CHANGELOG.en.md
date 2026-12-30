@@ -19,9 +19,10 @@ What's new in each Mu Linux 97K version, newest first, with the steps to upgrade
 - **Guilds:**
   - the relation with other guilds is updated once your own guild's information arrives;
   - the client asks for the mark of a guild it does not know, and the server answers.
+- **Staffs:** the client showed half of their damage. The tooltip, the F1 help and the character panel now show the full damage and the magic power the server uses. The actual damage does not change.
 - **macOS (Apple Silicon and Intel), experimental:** the client can be built with WebGPU on Metal, with OpenGL as a fallback. No executable is published yet.
 
-The click fixes, the WebGPU improvements and the Metal support were contributed by [sneycampos](https://github.com/sneycampos). The stream fix, the software Vulkan fix, the guild mark request and the OpenGL performance report came from [sonic182](https://github.com/sonic182).
+The staff damage fix was contributed by [wrodrix](https://github.com/wrodrix). The click fixes, the WebGPU improvements and the Metal support were contributed by [sneycampos](https://github.com/sneycampos). The stream fix, the software Vulkan fix, the guild mark request and the OpenGL performance report came from [sonic182](https://github.com/sonic182).
 
 **Compatibility:** the protocol does not change (version 19). A 0.97.58 client can enter a 0.97.59 server and vice versa.
 

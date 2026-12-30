@@ -19,9 +19,10 @@ Novedades de cada versión de Mu Linux 97K, de la más nueva a la más vieja, co
 - **Gremios:**
   - la relación con los demás gremios se actualiza cuando llega la información del propio;
   - el cliente pide la marca de un gremio que no conoce, y el server le contesta.
+- **Bastones:** el cliente mostraba la mitad de su daño. Ahora el tooltip, la ayuda F1 y el panel del personaje muestran el daño completo y el poder mágico que usa el server. El daño real no cambia.
 - **macOS (Apple Silicon e Intel), experimental:** el cliente se puede compilar con WebGPU sobre Metal, con OpenGL como respaldo. Todavía no se publica un ejecutable.
 
-Los arreglos de clicks, las mejoras de WebGPU y el soporte de Metal son aportes de [sneycampos](https://github.com/sneycampos). El arreglo de los arroyos, el del Vulkan por software, el pedido de marcas de gremio y el reporte de rendimiento de OpenGL son de [sonic182](https://github.com/sonic182).
+El arreglo del daño de los bastones es un aporte de [wrodrix](https://github.com/wrodrix). Los arreglos de clicks, las mejoras de WebGPU y el soporte de Metal son aportes de [sneycampos](https://github.com/sneycampos). El arreglo de los arroyos, el del Vulkan por software, el pedido de marcas de gremio y el reporte de rendimiento de OpenGL son de [sonic182](https://github.com/sonic182).
 
 **Compatibilidad:** el protocolo no cambia (versión 19). Un cliente 0.97.58 entra a un server 0.97.59 y al revés.
 

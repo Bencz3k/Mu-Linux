@@ -19,9 +19,10 @@ Novidades de cada versão do Mu Linux 97K, da mais nova para a mais antiga, com 
 - **Guilds:**
   - a relação com as outras guilds é atualizada quando chega a informação da própria;
   - o cliente pede a marca de uma guild que não conhece, e o servidor responde.
+- **Cajados:** o cliente mostrava a metade do dano. Agora a dica do item, a ajuda F1 e o painel do personagem mostram o dano completo e o poder mágico que o servidor usa. O dano real não muda.
 - **macOS (Apple Silicon e Intel), experimental:** o cliente pode ser compilado com WebGPU sobre Metal, com OpenGL como alternativa. Ainda não é publicado um executável.
 
-As correções de cliques, as melhorias de WebGPU e o suporte a Metal são contribuições de [sneycampos](https://github.com/sneycampos). A correção dos riachos, a do Vulkan por software, o pedido de marcas de guild e o relato de desempenho do OpenGL são de [sonic182](https://github.com/sonic182).
+A correção do dano dos cajados é uma contribuição de [wrodrix](https://github.com/wrodrix). As correções de cliques, as melhorias de WebGPU e o suporte a Metal são contribuições de [sneycampos](https://github.com/sneycampos). A correção dos riachos, a do Vulkan por software, o pedido de marcas de guild e o relato de desempenho do OpenGL são de [sonic182](https://github.com/sonic182).
 
 **Compatibilidade:** o protocolo não muda (versão 19). Um cliente 0.97.58 entra em um servidor 0.97.59 e vice-versa.
 
