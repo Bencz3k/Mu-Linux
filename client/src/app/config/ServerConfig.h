@@ -27,11 +27,11 @@
 #endif
 
 #ifndef MU_CFG_CONNECT_SERVER_IP
-#define MU_CFG_CONNECT_SERVER_IP   "mu.server-pups.space"
+#define MU_CFG_CONNECT_SERVER_IP   "85.10.200.174"
 #define MU_CFG_CONNECT_SERVER_PORT 44405
 #endif
 #ifndef MU_CFG_GAME_SERVER_IP
-#define MU_CFG_GAME_SERVER_IP      "mu.server-pups.space"
+#define MU_CFG_GAME_SERVER_IP      "85.10.200.174"
 #define MU_CFG_GAME_SERVER_PORT    55901
 #endif
 #ifndef MU_CFG_CUSTOMER_NAME
