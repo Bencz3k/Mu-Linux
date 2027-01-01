@@ -77,7 +77,7 @@ struct Resolution
 constexpr Resolution kResolutions[] = {
 	{ 640, 480 }, { 800, 600 }, { 1024, 768 }, { 1280, 1024 },
 	{ 1280, 720 }, { 1366, 768 }, { 1600, 900 }, { 1920, 1080 },
-	{ 3440, 1440 }, { 1280, 800 }, { 1920, 1200 },
+	{ 3440, 1440 }, { 1280, 800 }, { 1920, 1200 },{ 2560, 1440 },
 };
 constexpr int kResolutionCount = static_cast<int>(sizeof(kResolutions) / sizeof(kResolutions[0]));
 constexpr IntOption kResolution{ "Window", "Resolution", 0, kResolutionCount - 1, 3 };
