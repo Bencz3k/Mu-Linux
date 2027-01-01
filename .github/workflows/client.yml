@@ -296,7 +296,7 @@ jobs:
             if echo "$dlls" | grep -qiE 'libstdc|libgcc|libwinpthread'; then found=1; fi
           done
           [ "$found" = 0 ]
-      - {name: Subir build de MinGW, uses: actions/upload-artifact@v4, with: {name: mingw-windows-x64, path: build/mingw-x64-release/bin}}          
+      - {name: Subir build de MinGW, uses: actions/upload-artifact@v4, with: {name: mingw-windows-x64, path: build/mingw-x64-release}}          
 
   # Windows x64 con MinGW-w64 y WebGPU: Dawn por vcpkg sólo con el backend
   # Vulkan (triplet cmake/triplets/x64-mingw-mu). Corre en Debian 13 porque
