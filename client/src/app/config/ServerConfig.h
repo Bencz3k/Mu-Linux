@@ -44,7 +44,7 @@
 #define MU_CFG_CLIENT_VERSION      "0.97.40"
 #endif
 #ifndef MU_CFG_SERVER_PUBLIC_KEY
-#define MU_CFG_SERVER_PUBLIC_KEY   "833f46a15d5868668ad59a817b4a470fb212e0defdfc5431c32a75e60fc1a528"
+#define MU_CFG_SERVER_PUBLIC_KEY   "303b8ed5c264f11e9eb785e2115747dcc0897e0f343ededbadd1181dbe146d55"
 #endif
 
 namespace ServerConfig {
